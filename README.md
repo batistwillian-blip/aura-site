@@ -69,5 +69,5 @@ Cada curso tem uma `area` (veja `src/data/areas.ts`), e a foto do card vem de `s
 Fica em `public/teste-vocacional/index.html`, uma página única servida como está, e é gerado por `node scripts/vocacional/gerar.mjs scripts/vocacional/original-unifael.html`. O gerador parte da versão original e troca só o visual (`scripts/vocacional/aura.css`) e os textos de marca. As perguntas, os pesos, o Pixel, os webhooks do n8n e o WhatsApp ficam idênticos.
 
 - No site: `/teste-vocacional/`. A home e o rodapé apontam para lá, com UTM.
-- No subdomínio: o `server.mjs` responde `vocacional.aurasc.com.br/` com o teste. Para usar, aponte o domínio `vocacional.aurasc.com.br` para este app no Easypanel.
+- **Não confundir** com `vocacional.aurasc.com.br`: aquela é a LP da UNIFAEL, feita só para o tráfego pago da UNIFAEL, servida pelo app "vocacional" no Easypanel. Ela não faz parte deste repositório e não deve ser mexida.
 - O lead e o Pixel só disparam em `*.aurasc.com.br`. Em localhost aparece a faixa de pré-visualização.

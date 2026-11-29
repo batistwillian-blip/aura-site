@@ -3,7 +3,8 @@
 //
 //   node scripts/vocacional/gerar.mjs <original.html>
 //
-// O original é o index.html do briefing (o mesmo servido hoje em vocacional.aurasc.com.br).
+// O original é o index.html do briefing: a LP da UNIFAEL em vocacional.aurasc.com.br, usada só no tráfego pago
+// da UNIFAEL. Essa LP NÃO é deste repositório e não deve ser alterada; esta é a versão AURA, só para o site.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -19,7 +20,7 @@ troca('<title>Descubra sua vocação | Teste gratuito UNIFAEL Balneário Cambori
 troca('Teste vocacional gratuito com resultado na hora. UNIFAEL, polo Balneário Camboriú.">',
       'Teste vocacional gratuito com resultado na hora. AURA Hub Educacional, Balneário Camboriú.">');
 troca('<meta property="og:description" content="Teste vocacional gratuito, resultado na hora. UNIFAEL Balneário Camboriú.">',
-      '<meta property="og:description" content="Teste vocacional gratuito, resultado na hora. AURA Hub Educacional, Balneário Camboriú.">\n<link rel="canonical" href="https://vocacional.aurasc.com.br/">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
+      '<meta property="og:description" content="Teste vocacional gratuito, resultado na hora. AURA Hub Educacional, Balneário Camboriú.">\n<link rel="canonical" href="https://aurasc.com.br/teste-vocacional/">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
 troca('<meta name="theme-color" content="#0b5132">', '<meta name="theme-color" content="#0D0820">');
 troca('family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
       'family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
