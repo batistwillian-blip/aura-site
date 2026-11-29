@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CourseCard from '../../components/CourseCard.astro';
 import { cursos, niveis } from '../../data/cursos';
+import { whatsappLink } from '../../data/site';
 ---
 <Base title="Todos os cursos" description="EJA, cursos técnicos, graduação, pós-graduação e mestrado: encontre seu curso na AURA Hub Educacional, em Balneário Camboriú.">
   <section class="page-hero tech">
@@ -17,42 +18,62 @@ import { cursos, niveis } from '../../data/cursos';
       <label class="cat-search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span class="sr-only">Buscar curso</span>
-        <input type="search" id="cat-q" placeholder="Buscar curso pelo nome" autocomplete="off" />
+        <input type="search" id="cat-q" placeholder="Ex.: administração, rh, psicopedagogia, corretor" autocomplete="off" />
       </label>
       <div class="filters" role="group" aria-label="Filtrar por nível">
         <button type="button" data-f="" aria-pressed="true">Todos</button>
-        {niveis.map((n) => <button type="button" data-f={n.id} aria-pressed="false">{n.titulo}</button>)}
+        {niveis.map((n) => <button type="button" data-f={n.id} aria-pressed="false">{n.menu}</button>)}
       </div>
+      <p class="count" id="cat-count" aria-live="polite"></p>
       <div class="courses" id="cat">
         {cursos.map((c, i) => <CourseCard curso={c} idx={i} />)}
       </div>
-      <p class="empty" id="cat-empty" hidden>Nenhum curso encontrado com esse filtro. Fale com a Aurora no WhatsApp que ela ajuda você.</p>
+      <div class="empty" id="cat-empty" hidden>
+        <p>Não encontramos esse curso no catálogo. A Aurora procura para você: temos muitas outras opções com as parceiras.</p>
+        <a class="btn-wa btn-sm" id="cat-wa" href={whatsappLink()} target="_blank" rel="noopener" data-wa="busca-vazia" style="margin-top:12px">Perguntar à Aurora</a>
+      </div>
     </div>
   </section>
 
   <script>
+    import { busca, indexa } from '../../lib/busca';
     const q = document.getElementById('cat-q') as HTMLInputElement;
     const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-f]'));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('#cat .co'));
+    const grade = document.getElementById('cat')!;
+    const cards = Array.from(grade.querySelectorAll<HTMLElement>('.co'));
+    const itens = cards.map((el) => ({ item: el, idx: indexa(el.dataset.nome || '', el.dataset.extra || '') }));
+    const count = document.getElementById('cat-count')!;
     const empty = document.getElementById('cat-empty')!;
+    const wa = document.getElementById('cat-wa') as HTMLAnchorElement;
+    const waBase = wa.href;
     const params = new URLSearchParams(location.search);
     let nivel = params.get('nivel') ?? '';
     q.value = params.get('q') ?? '';
-    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    // links antigos
+    if (nivel === 'eja-e-tecnicos') nivel = '';
+
     function apply() {
-      const terms = norm(q.value.trim()).split(/\s+/).filter(Boolean);
-      let shown = 0;
-      for (const c of cards) {
-        const nome = norm(c.dataset.nome || '');
-        const ok = (!nivel || c.dataset.nivel === nivel) && terms.every((t) => nome.includes(t));
-        c.hidden = !ok;
-        if (ok) shown++;
-      }
-      empty.hidden = shown > 0;
-      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === nivel)));
+      const r = busca(q.value, itens.filter(({ item }) => !nivel || item.dataset.nivel === nivel));
+      const ok = new Set(r.lista.map((x) => x.item));
+      for (const c of cards) c.hidden = !ok.has(c);
+      if (!r.vazia) r.lista.forEach((x) => grade.appendChild(x.item)); // mais parecidos primeiro
+      else cards.forEach((c) => grade.appendChild(c));
+      const n = r.lista.length;
+      const termo = q.value.trim();
+      count.textContent = r.vazia ? `${n} cursos` : r.aproximado && n
+        ? `Não achamos "${termo}" exatamente. Veja os cursos mais parecidos:`
+        : `${n} ${n === 1 ? 'curso encontrado' : 'cursos encontrados'}`;
+      empty.hidden = n > 0;
+      if (!n) wa.href = waBase.replace(/text=[^&]*/, 'text=' + encodeURIComponent(`Olá! Vim pelo site da AURA e procuro o curso: ${termo}`));
+      btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.f || '') === nivel)));
+      const u = new URL(location.href);
+      termo ? u.searchParams.set('q', termo) : u.searchParams.delete('q');
+      nivel ? u.searchParams.set('nivel', nivel) : u.searchParams.delete('nivel');
+      history.replaceState(null, '', u);
     }
     btns.forEach((b) => b.addEventListener('click', () => { nivel = b.dataset.f || ''; apply(); }));
-    q.addEventListener('input', apply);
+    let t: number | undefined;
+    q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(apply, 120); });
     apply();
   </script>
 </Base>

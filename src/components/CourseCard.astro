@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { parceiras, type Curso } from '../data/cursos';
 import { areas } from '../data/areas';
+import { textoExtra } from '../data/indice';
 
 interface Props { curso: Curso; idx?: number }
 const { curso } = Astro.props;
@@ -13,14 +14,15 @@ const foto = Object.entries(fotos).find(([p]) => p.split('/').pop()!.split('.')[
 const [c1, c2] = areas[curso.area].grad;
 
 const nivelLabel: Record<string, string> = {
-  'eja-e-tecnicos': curso.categoria,
+  eja: 'EJA',
+  tecnicos: 'Técnico',
   graduacao: curso.grau ?? 'Graduação',
   'pos-graduacao': curso.categoria,
   mestrado: 'Mestrado',
 };
 const certificado = curso.parceira === 'cefe' || curso.nivel === 'pos-graduacao';
 ---
-<a class="co" href={`/cursos/${curso.slug}/`} data-nivel={curso.nivel} data-area={curso.area} data-meses={curso.meses} data-nome={curso.nome.toLowerCase()}>
+<a class="co" href={`/cursos/${curso.slug}/`} data-nivel={curso.nivel} data-area={curso.area} data-meses={curso.meses} data-nome={curso.nome.toLowerCase()} data-extra={textoExtra(curso)}>
   <div class="top" style={`background:linear-gradient(135deg,${c1},${c2})`}>
     {foto && <Image src={foto} alt="" widths={[320, 480, 640]} quality={55} format="webp" sizes="(max-width: 560px) 100vw, (max-width: 980px) 50vw, 280px" loading="lazy" decoding="async" class="ph" />}
     <span class="lvl">{nivelLabel[curso.nivel]}</span>

@@ -10,18 +10,22 @@ import { pos } from './pos';
 const reais = (v: string) => Number(v.replace(/\./g, '').replace(',', '.'));
 const menorParcelaPos = pos.reduce((m, p) => (p.preco && reais(p.preco.boleto) < reais(m) ? p.preco.boleto : m), pos[0]?.preco?.boleto ?? '0');
 
-export type NivelId = 'eja-e-tecnicos' | 'graduacao' | 'pos-graduacao' | 'mestrado';
+export type NivelId = 'eja' | 'tecnicos' | 'graduacao' | 'pos-graduacao' | 'mestrado';
 export type ParceiraId = 'cefe' | 'unifael' | 'agtu';
 
 export interface Nivel {
   id: NivelId;
   titulo: string;
+  /** Rótulo curto no menu e nas abas de busca. */
+  menu: string;
   momento: string;
   chamada: string;
   descricao: string;
   parceira: ParceiraId;
   pontos: string[];
   faq: { p: string; r: string }[];
+  /** Passo a passo de como funciona (opcional). */
+  comoFunciona?: { t: string; d: string }[];
 }
 
 export interface Curso {
@@ -82,28 +86,65 @@ export const avisoMestrado =
 
 export const niveis: Nivel[] = [
   {
-    id: 'eja-e-tecnicos',
-    titulo: 'EJA e Técnicos',
-    momento: 'Quero terminar os estudos ou ter uma profissão rápida',
-    chamada: 'Termine seus estudos e conquiste uma profissão',
+    id: 'eja',
+    titulo: 'EJA · Supletivo',
+    menu: 'EJA',
+    momento: 'Quero terminar os estudos',
+    chamada: 'Termine o ensino fundamental ou médio no seu ritmo',
     descricao:
-      'Conclua o ensino fundamental ou médio no seu ritmo e faça um curso técnico 100% online, com formação a partir de 7 meses.',
+      'O EJA (Educação de Jovens e Adultos) é o antigo supletivo: você conclui a escola estudando online, no seu horário, e recebe o certificado para seguir para um curso técnico, uma faculdade ou um concurso.',
     parceira: 'cefe',
     pontos: [
       'EJA Fundamental a partir de 15 anos e EJA Médio a partir de 18 anos',
-      'Técnicos 100% online, com apostilas e videoaulas 24h',
-      'Aproveitamento de disciplinas já cursadas',
-      'Certificado digital com consulta online',
+      'Estudo 100% online, pelo celular ou computador, com material 24h',
+      'Aproveitamento das disciplinas que você já cursou',
+      'Certificado digital com consulta online, emitido pela CEFE Educa',
+    ],
+    comoFunciona: [
+      { t: 'Conte onde você parou', d: 'Pelo WhatsApp, a Aurora entende até que série você estudou e indica o EJA certo para você.' },
+      { t: 'Matrícula com documentos', d: 'A equipe do polo confere seus documentos e históricos para aproveitar o que você já cursou.' },
+      { t: 'Estude no seu ritmo', d: 'Apostilas e videoaulas no ambiente virtual, disponíveis a qualquer hora.' },
+      { t: 'Certificado na mão', d: 'Com o ensino médio concluído, você já pode fazer um técnico, uma faculdade ou um concurso.' },
     ],
     faq: [
       { p: 'Qual a idade mínima para o EJA?', r: 'Ensino fundamental: 15 anos completos no mês da matrícula. Ensino médio: 18 anos completos.' },
-      { p: 'Posso fazer um técnico sem ter terminado o ensino médio?', r: 'Sim, se você já concluiu o ensino médio ou está cursando a partir do 2º semestre do 3º ano.' },
+      { p: 'Parei os estudos há muitos anos. Ainda dá?', r: 'Dá sim. O EJA foi feito para quem precisou parar. Você estuda online, no seu ritmo, e a gente acompanha você até o certificado.' },
+      { p: 'Como funcionam as aulas?', r: 'O conteúdo fica disponível 24h no ambiente virtual. Você estuda pelo celular ou computador, no horário que puder.' },
+      { p: 'Depois do EJA posso fazer faculdade?', r: 'Sim. Com o certificado do ensino médio você pode entrar na graduação pelo vestibular online ou com a nota do ENEM, e a AURA cuida dessa matrícula também.' },
+    ],
+  },
+  {
+    id: 'tecnicos',
+    titulo: 'Cursos Técnicos',
+    menu: 'Técnicos',
+    momento: 'Quero uma profissão rápida',
+    chamada: 'Uma profissão técnica em poucos meses',
+    descricao:
+      'Cursos técnicos 100% online da CEFE Educa, com formação a partir de 7 meses. São cursos voltados para o mercado de trabalho, ideais para quem quer começar uma carreira ou mudar de área sem esperar anos.',
+    parceira: 'cefe',
+    pontos: [
+      'Formação a partir de 7 meses, 100% online',
+      'Apostilas e videoaulas disponíveis 24h',
+      'Cursos que combinam com BC: Transações Imobiliárias, Guia de Turismo e Design de Interiores',
+      'Certificado digital com consulta online, emitido pela CEFE Educa',
+    ],
+    comoFunciona: [
+      { t: 'Escolha a profissão', d: 'A Aurora mostra os técnicos disponíveis, a duração e o que cada um permite fazer.' },
+      { t: 'Confirme o requisito', d: 'Ensino médio concluído, ou cursando a partir do 2º semestre do 3º ano.' },
+      { t: 'Estude online', d: 'No seu horário, com material completo e suporte da instituição.' },
+      { t: 'Comece a trabalhar', d: 'Com o certificado técnico você pode buscar o registro na sua área, como o CRECI para corretores.' },
+    ],
+    faq: [
+      { p: 'Preciso ter terminado o ensino médio?', r: 'Sim, ou estar cursando a partir do 2º semestre do 3º ano. Se você ainda não terminou, comece pelo EJA: a gente ajuda nos dois.' },
+      { p: 'Quanto tempo dura um curso técnico?', r: 'A partir de 7 meses, dependendo do curso. Cada página de curso mostra a duração e a carga horária.' },
+      { p: 'O técnico serve para tirar o registro profissional?', r: 'O curso técnico é a formação exigida em várias profissões, como o Técnico em Transações Imobiliárias para o CRECI e o Guia de Turismo para o Cadastur. Os demais requisitos de cada conselho são explicados pela nossa equipe.' },
       { p: 'Como funcionam as aulas?', r: 'O conteúdo fica disponível 24h no ambiente virtual. Você estuda pelo celular ou computador, no seu ritmo.' },
     ],
   },
   {
     id: 'graduacao',
     titulo: 'Graduação',
+    menu: 'Graduação',
     momento: 'Quero minha graduação',
     chamada: 'Sua faculdade com polo aqui em Balneário Camboriú',
     descricao:
@@ -124,6 +165,7 @@ export const niveis: Nivel[] = [
   {
     id: 'pos-graduacao',
     titulo: 'Pós-graduação',
+    menu: 'Pós-graduação',
     momento: 'Quero me especializar',
     chamada: 'Especialize-se e cresça na carreira',
     descricao:
@@ -146,6 +188,7 @@ export const niveis: Nivel[] = [
   {
     id: 'mestrado',
     titulo: 'Mestrado',
+    menu: 'Mestrado',
     momento: 'Quero um mestrado internacional',
     chamada: 'Mestrado internacional, online e em português',
     descricao:
@@ -188,14 +231,14 @@ const areaPorSlug: Record<string, Area> = {
 const outros: CursoBase[] = [
   // ---------- EJA (CEFE) ----------
   {
-    slug: 'eja-ensino-fundamental', nome: 'EJA Ensino Fundamental', nivel: 'eja-e-tecnicos', categoria: 'EJA', parceira: 'cefe',
+    slug: 'eja-ensino-fundamental', nome: 'EJA Ensino Fundamental', nivel: 'eja', categoria: 'EJA', parceira: 'cefe',
     duracao: 'Consulte', modalidade: 'Online',
     resumo: 'Conclua o ensino fundamental com uma metodologia flexível, voltada para jovens e adultos que querem retomar os estudos.',
     paraQuem: 'Jovens a partir de 15 anos e adultos que não concluíram o ensino fundamental.',
     aprende: ['Português e Matemática', 'Ciências, História e Geografia', 'Estudo no seu ritmo, pelo celular'],
   },
   {
-    slug: 'eja-ensino-medio', nome: 'EJA Ensino Médio', nivel: 'eja-e-tecnicos', categoria: 'EJA', parceira: 'cefe',
+    slug: 'eja-ensino-medio', nome: 'EJA Ensino Médio', nivel: 'eja', categoria: 'EJA', parceira: 'cefe',
     duracao: 'Consulte', modalidade: 'Online',
     resumo: 'Finalize o ensino médio de forma acessível e flexível e abra portas para o mercado de trabalho, cursos técnicos, concursos e faculdade.',
     paraQuem: 'Pessoas a partir de 18 anos que não concluíram o ensino médio.',
@@ -203,42 +246,42 @@ const outros: CursoBase[] = [
   },
   // ---------- Técnicos (CEFE) ----------
   {
-    slug: 'tecnico-em-transacoes-imobiliarias', nome: 'Técnico em Transações Imobiliárias (TTI)', nivel: 'eja-e-tecnicos', categoria: 'Técnico', parceira: 'cefe',
+    slug: 'tecnico-em-transacoes-imobiliarias', nome: 'Técnico em Transações Imobiliárias (TTI)', nivel: 'tecnicos', categoria: 'Técnico', parceira: 'cefe',
     duracao: '7 meses', modalidade: '100% online', cargaHoraria: '1.040h', destaqueBC: true,
     resumo: 'Prepare-se para atuar no mercado imobiliário com conhecimento técnico, jurídico e comercial. É a formação para quem quer se tornar corretor de imóveis.',
     paraQuem: 'Quem quer trabalhar como corretor no mercado imobiliário de Balneário Camboriú e região.',
     aprende: ['Legislação e documentação imobiliária', 'Técnicas de venda e negociação', 'Avaliação e marketing de imóveis', 'Base para o registro no CRECI'],
   },
   {
-    slug: 'tecnico-em-guia-de-turismo', nome: 'Técnico em Guia de Turismo', nivel: 'eja-e-tecnicos', categoria: 'Técnico', parceira: 'cefe',
+    slug: 'tecnico-em-guia-de-turismo', nome: 'Técnico em Guia de Turismo', nivel: 'tecnicos', categoria: 'Técnico', parceira: 'cefe',
     duracao: '7 meses', modalidade: '100% online', cargaHoraria: '1.056h', destaqueBC: true,
     resumo: 'Transforme sua paixão por viagens em profissão. O curso capacita para organizar, acompanhar e conduzir grupos de turistas.',
     paraQuem: 'Quem quer trabalhar com turismo no litoral catarinense, um dos destinos mais procurados do país.',
     aprende: ['Roteiros e condução de grupos', 'Patrimônio histórico e cultural', 'Atendimento ao turista', 'Base para o cadastro no Cadastur'],
   },
   {
-    slug: 'tecnico-em-design-de-interiores', nome: 'Técnico em Design de Interiores', nivel: 'eja-e-tecnicos', categoria: 'Técnico', parceira: 'cefe',
+    slug: 'tecnico-em-design-de-interiores', nome: 'Técnico em Design de Interiores', nivel: 'tecnicos', categoria: 'Técnico', parceira: 'cefe',
     duracao: '8 meses', modalidade: '100% online', cargaHoraria: '1.210h', destaqueBC: true,
     resumo: 'Crie ambientes funcionais, confortáveis e bonitos. O curso desenvolve competências para projetos residenciais e comerciais.',
     paraQuem: 'Quem quer atuar com projetos de interiores, decoração e reformas.',
     aprende: ['Desenho e representação de projetos', 'Materiais, cores e iluminação', 'Ergonomia e conforto', 'Atendimento ao cliente'],
   },
   {
-    slug: 'tecnico-em-marketing', nome: 'Técnico em Marketing', nivel: 'eja-e-tecnicos', categoria: 'Técnico', parceira: 'cefe',
+    slug: 'tecnico-em-marketing', nome: 'Técnico em Marketing', nivel: 'tecnicos', categoria: 'Técnico', parceira: 'cefe',
     duracao: '7 meses', modalidade: '100% online', cargaHoraria: '999h',
     resumo: 'Aprenda a criar estratégias que conectam marcas e consumidores, com comunicação e marketing digital.',
     paraQuem: 'Quem quer trabalhar com vendas, redes sociais e comunicação de empresas.',
     aprende: ['Marketing digital e redes sociais', 'Pesquisa de mercado', 'Comunicação e branding', 'Planejamento de campanhas'],
   },
   {
-    slug: 'tecnico-em-logistica', nome: 'Técnico em Logística', nivel: 'eja-e-tecnicos', categoria: 'Técnico', parceira: 'cefe',
+    slug: 'tecnico-em-logistica', nome: 'Técnico em Logística', nivel: 'tecnicos', categoria: 'Técnico', parceira: 'cefe',
     duracao: '7 meses', modalidade: '100% online', cargaHoraria: '926h',
     resumo: 'Atue numa das áreas mais estratégicas das empresas, planejando, controlando e otimizando operações.',
     paraQuem: 'Quem quer trabalhar em portos, transportadoras, centros de distribuição e indústrias, como no polo logístico de Itajaí.',
     aprende: ['Gestão de estoques e armazenagem', 'Transporte e distribuição', 'Compras e suprimentos', 'Indicadores logísticos'],
   },
   {
-    slug: 'tecnico-em-recursos-humanos', nome: 'Técnico em Recursos Humanos', nivel: 'eja-e-tecnicos', categoria: 'Técnico', parceira: 'cefe',
+    slug: 'tecnico-em-recursos-humanos', nome: 'Técnico em Recursos Humanos', nivel: 'tecnicos', categoria: 'Técnico', parceira: 'cefe',
     duracao: '7 meses', modalidade: '100% online', cargaHoraria: '848h',
     resumo: 'Forme-se para atuar na gestão do maior patrimônio das organizações: as pessoas.',
     paraQuem: 'Quem quer trabalhar com recrutamento, departamento pessoal e desenvolvimento de equipes.',
@@ -306,7 +349,7 @@ const outros: CursoBase[] = [
 const comArea = (c: CursoBase): Curso => ({ ...c, area: c.area ?? areaPorSlug[c.slug] ?? 'gestao' });
 
 export const cursos: Curso[] = [
-  ...outros.filter((c) => c.nivel === 'eja-e-tecnicos').map(comArea),
+  ...outros.filter((c) => c.nivel === 'eja' || c.nivel === 'tecnicos').map(comArea),
   ...graduacao,
   ...pos,
   ...outros.filter((c) => c.nivel === 'mestrado').map(comArea),

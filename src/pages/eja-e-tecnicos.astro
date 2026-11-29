@@ -1,0 +1,21 @@
+---
+// Endereço antigo (EJA e Técnicos eram uma página só). Mantido para links já compartilhados.
+import Base from '../layouts/Base.astro';
+---
+<Base title="EJA ou curso técnico?" description="Escolha entre o EJA (supletivo) para terminar os estudos e os cursos técnicos para conquistar uma profissão.">
+  <section class="page-hero tech">
+    <span class="luz" aria-hidden="true"></span>
+    <div class="container">
+      <span class="kick">EJA e cursos técnicos</span>
+      <h1>Agora são duas páginas. Qual é o seu momento?</h1>
+    </div>
+  </section>
+  <section class="blk">
+    <div class="container">
+      <div class="moments" style="grid-template-columns:repeat(2,1fr)">
+        <a class="mo" href="/eja/"><h3>Quero terminar os estudos</h3><p>EJA Fundamental e Médio, 100% online.</p><span class="go">Ver EJA →</span></a>
+        <a class="mo" href="/tecnicos/"><h3>Quero uma profissão rápida</h3><p>Cursos técnicos a partir de 7 meses.</p><span class="go">Ver cursos técnicos →</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

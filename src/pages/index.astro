@@ -26,11 +26,12 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
         <h1>Educação para cada fase da sua vida. <em>Em um só lugar.</em></h1>
         <p class="sub">Do supletivo ao mestrado internacional: a gente orienta, faz sua matrícula e acompanha você até o diploma.</p>
 
-        <form class="search" action="/cursos/" method="get" role="search">
+        <form class="search" id="hero-busca" action="/cursos/" method="get" role="search">
           <fieldset class="tabs" style="border:0;margin:0;padding:0;min-width:0">
             <legend class="sr-only">Nível de ensino</legend>
             <label><input type="radio" name="nivel" value="graduacao" checked /><span>Graduação</span></label>
-            <label><input type="radio" name="nivel" value="eja-e-tecnicos" /><span>EJA e Técnicos</span></label>
+            <label><input type="radio" name="nivel" value="tecnicos" /><span>Técnicos</span></label>
+            <label><input type="radio" name="nivel" value="eja" /><span>EJA</span></label>
             <label><input type="radio" name="nivel" value="pos-graduacao" /><span>Pós</span></label>
             <label><input type="radio" name="nivel" value="mestrado" /><span>Mestrado</span></label>
             <label><input type="radio" name="nivel" value="" /><span>Todos</span></label>
@@ -39,9 +40,13 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
             <label class="inp">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
               <span class="sr-only">Qual curso você procura?</span>
-              <input type="search" name="q" id="hero-q" placeholder="Qual curso você procura?" autocomplete="off" />
+              <input type="search" name="q" id="hero-q" placeholder="Qual curso você procura?" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-sug" aria-autocomplete="list" />
             </label>
             <button class="btn-pri" type="submit">Buscar curso</button>
+          </div>
+          <div class="sug" id="hero-sug-box" hidden>
+            <p class="sug-h" id="hero-sug-h"></p>
+            <ul id="hero-sug" role="listbox" aria-label="Sugestões de cursos"></ul>
           </div>
         </form>
         <a class="voc-mini" href={vocacionalLink('home_busca')} data-voc="home_busca"><span>Não sabe o que escolher?</span> Faça o teste vocacional grátis →</a>
@@ -73,13 +78,13 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     <div class="container">
       <div class="blk-h"><span class="kick">Escolha seu momento</span><h2>Onde você está hoje?</h2><p>Cada fase tem um caminho. A gente ajuda você a encontrar o seu.</p></div>
       <div class="moments">
-        <a class="mo" href="/eja-e-tecnicos/#eja">
+        <a class="mo" href="/eja/">
           <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg></div>
           <h3>Quero terminar os estudos</h3><p>Conclua o ensino fundamental ou médio no seu ritmo.</p>
           <ul><li>EJA Fundamental, a partir de 15 anos</li><li>EJA Médio, a partir de 18 anos</li></ul>
           <span class="go">Ver EJA →</span>
         </a>
-        <a class="mo" href="/eja-e-tecnicos/#tecnicos">
+        <a class="mo" href="/tecnicos/">
           <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
           <h3>Quero uma profissão rápida</h3><p>Técnicos 100% online, com formação a partir de 7 meses.</p>
           <ul><li>Transações Imobiliárias (TTI)</li><li>Guia de Turismo</li><li>Logística, RH, Marketing</li></ul>
@@ -178,4 +183,53 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
+
+  <script>
+    import { busca, indexa } from '../lib/busca';
+    type Item = { n: string; s: string; v: string; l: string; x: string; d: string };
+    const form = document.getElementById('hero-busca') as HTMLFormElement;
+    const q = document.getElementById('hero-q') as HTMLInputElement;
+    const box = document.getElementById('hero-sug-box')!;
+    const lista = document.getElementById('hero-sug')!;
+    const head = document.getElementById('hero-sug-h')!;
+    let itens: { item: Item; idx: ReturnType<typeof indexa> }[] | null = null;
+    let carregando: Promise<void> | null = null;
+    let ativo = -1;
+    const carrega = () => carregando ??= fetch('/busca.json').then((r) => r.json()).then((d: Item[]) => { itens = d.map((item) => ({ item, idx: indexa(item.n, item.x) })); }).catch(() => {});
+    const nivel = () => (form.querySelector('input[name="nivel"]:checked') as HTMLInputElement | null)?.value ?? '';
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+    function fecha() { box.hidden = true; q.setAttribute('aria-expanded', 'false'); ativo = -1; }
+    function mostra() {
+      const termo = q.value.trim();
+      if (!itens || termo.length < 2) return fecha();
+      const nv = nivel();
+      const base = itens.filter(({ item }) => !nv || item.v === nv);
+      let r = busca(termo, base);
+      let outroNivel = false;
+      if (!r.lista.length && nv) { r = busca(termo, itens); outroNivel = r.lista.length > 0; }
+      const top = r.lista.slice(0, 6);
+      head.textContent = !top.length ? 'Nenhum curso com esse nome. Toque em Buscar ou fale com a Aurora.'
+        : outroNivel ? 'Não achamos nesse nível. Em outros níveis:' : r.aproximado ? 'Você quis dizer:' : 'Sugestões';
+      lista.innerHTML = top.map(({ item }, i) =>
+        '<li role="option" id="sug-' + i + '"><a href="/cursos/' + item.s + '/"><b>' + esc(item.n) + '</b><span>' + esc(item.l) + ' · ' + esc(item.d) + '</span></a></li>').join('')
+        + (r.lista.length > top.length ? '<li class="all"><button type="submit">Ver os ' + r.lista.length + ' resultados →</button></li>' : '');
+      box.hidden = false; q.setAttribute('aria-expanded', 'true'); ativo = -1;
+    }
+    let t: number | undefined;
+    q.addEventListener('focus', carrega);
+    q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => carrega().then(mostra), 120); });
+    form.querySelectorAll('input[name="nivel"]').forEach((r) => r.addEventListener('change', () => { if (q.value.trim()) mostra(); }));
+    q.addEventListener('keydown', (e) => {
+      const ops = Array.from(lista.querySelectorAll<HTMLAnchorElement>('li[role="option"] a'));
+      if (box.hidden || !ops.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        ativo = (ativo + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length;
+        ops.forEach((a, i) => a.parentElement!.classList.toggle('on', i === ativo));
+        q.setAttribute('aria-activedescendant', 'sug-' + ativo);
+      } else if (e.key === 'Enter' && ativo >= 0) { e.preventDefault(); location.href = ops[ativo].href; }
+      else if (e.key === 'Escape') fecha();
+    });
+    document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) fecha(); });
+  </script>
 </Base>

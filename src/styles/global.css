@@ -65,13 +65,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
-.nav .menu { display: flex; gap: 22px; font-size: 14.5px; font-weight: 600; color: #2c2939; white-space: nowrap; }
+.nav .menu { display: flex; gap: 18px; font-size: 14.5px; font-weight: 600; color: #2c2939; white-space: nowrap; }
 .nav .menu a:hover, .nav .menu a[aria-current="page"] { color: var(--brand); }
 .nav-logo { display: block; flex: none; }
 .nav-logo svg { display: block; }
 @media (max-width: 420px) { .nav-logo svg { width: 138px; height: auto; } }
 .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--txt); }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .nav .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); padding: 8px 20px 16px; }
   .nav .menu.open { display: flex; }
   .nav .menu a { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -358,3 +358,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .voc-passos b { font-family: var(--aura-mono); font-weight: 600; font-size: 13px; color: var(--aura-brilho); padding-top: 2px; }
 .voc-passos strong { display: block; font-size: 16px; }
 .voc-passos span { font-size: 14.5px; color: #CFC8E8; }
+
+/* ponte entre EJA e Técnicos */
+.ponte { margin-top: 28px; display: grid; gap: 6px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--aura-raio); padding: 18px 20px; transition: border-color .15s, transform .15s; }
+.ponte:hover { transform: translateY(-1px); border-color: var(--soft2); border-left-color: var(--brand); }
+.ponte b { font-size: 17px; color: var(--aura-profundo); }
+@media (max-width: 560px) { .moments[style] { grid-template-columns: 1fr !important; } }
+
+/* sugestões da busca da home */
+.sug { border-top: 1px solid var(--line); padding: 10px 12px 12px; }
+.sug-h { font-family: var(--aura-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--txt2); margin: 2px 4px 8px; }
+.sug ul { display: grid; gap: 2px; }
+.sug li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 12px; border-radius: 10px; }
+.sug li a b { font-weight: 700; font-size: 15px; color: var(--txt); }
+.sug li a span { font-family: var(--aura-mono); font-size: 11px; color: var(--brand); white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; }
+.sug li a:hover, .sug li.on a { background: var(--aura-nevoa); }
+.sug li.all button { width: 100%; text-align: left; font: inherit; font-weight: 700; font-size: 14.5px; color: var(--brand); background: none; border: 0; padding: 10px 12px; cursor: pointer; border-radius: 10px; }
+.sug li.all button:hover { background: var(--aura-nevoa); }
+@media (max-width: 560px) { .sug li a { flex-direction: column; gap: 2px; } }

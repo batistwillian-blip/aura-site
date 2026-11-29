@@ -88,7 +88,7 @@ const orgLd = {
       <nav aria-label="Principal">
         <ul class="menu" id="menu">
           {niveis.map((n) => (
-            <li><a href={`/${n.id}/`} aria-current={path.startsWith(`/${n.id}`) ? 'page' : undefined}>{n.titulo}</a></li>
+            <li><a href={`/${n.id}/`} aria-current={path.startsWith(`/${n.id}`) ? 'page' : undefined}>{n.menu}</a></li>
           ))}
           <li><a href="/cursos/" aria-current={path.startsWith('/cursos') ? 'page' : undefined}>Todos os cursos</a></li>
           <li><a href="/sobre/" aria-current={path.startsWith('/sobre') ? 'page' : undefined}>Sobre a AURA</a></li>

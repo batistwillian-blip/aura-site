@@ -13,8 +13,6 @@ export function getStaticPaths() {
 
 const { nivel } = Astro.props as { nivel: Nivel };
 const lista = cursosDoNivel(nivel.id);
-const eja = lista.filter((c) => c.categoria === 'EJA');
-const tecnicos = lista.filter((c) => c.categoria === 'Técnico');
 const parceira = parceiras[nivel.parceira];
 const grupos = [
   { id: 'tecnologos', kick: 'Tecnólogos · 2 a 3 anos', titulo: 'Diploma superior em menos tempo', desc: 'Graduações focadas no mercado de trabalho, com formação mais rápida.', lista: lista.filter((c) => c.grau === 'Tecnólogo') },
@@ -67,16 +65,32 @@ const faqLd = {
     </div>
   </section>
 
+  {nivel.comoFunciona && (
+    <section class="blk" style="padding-top:0">
+      <div class="container">
+        <div class="blk-h"><span class="kick">Como funciona</span><h2>Do primeiro contato ao certificado</h2></div>
+        <ol class="steps" style="list-style:none;margin:0;padding:0">
+          {nivel.comoFunciona.map((p, i) => <li class="st"><div class="n">{String(i + 1).padStart(2, '0')}</div><h3>{p.t}</h3><p>{p.d}</p></li>)}
+        </ol>
+      </div>
+    </section>
+  )}
+
   {lista.length > 0 && (
     <section class="blk alt" id="cursos">
       <div class="container">
-        {nivel.id === 'eja-e-tecnicos' ? (
+        {nivel.id === 'eja' ? (
           <>
-            <div class="blk-h" id="eja"><span class="kick">EJA · Supletivo</span><h2>Termine seus estudos</h2></div>
-            <div class="courses c3">{eja.map((c, i) => <CourseCard curso={c} idx={i} />)}</div>
-            <div class="blk-h" id="tecnicos" style="margin-top:56px"><span class="kick">Cursos técnicos</span><h2>Uma profissão em poucos meses</h2></div>
-            <div class="courses c3">{tecnicos.map((c, i) => <CourseCard curso={c} idx={i + 1} />)}</div>
+            <div class="blk-h" id="eja"><span class="kick">EJA · Supletivo</span><h2>Escolha a etapa que falta para você</h2><p>Fundamental para quem parou antes do 9º ano. Médio para quem parou no ensino médio.</p></div>
+            <div class="courses c3">{lista.map((c, i) => <CourseCard curso={c} idx={i} />)}</div>
+            <a class="ponte" href="/tecnicos/"><span class="kick">Próximo passo</span><b>Terminou o ensino médio? Conquiste uma profissão com um curso técnico →</b></a>
+          </>
+        ) : nivel.id === 'tecnicos' ? (
+          <>
+            <div class="blk-h" id="tecnicos"><span class="kick">Cursos técnicos</span><h2>Escolha a sua profissão</h2><p>Todos 100% online, com certificado da CEFE Educa.</p></div>
+            <div class="courses c3">{lista.map((c, i) => <CourseCard curso={c} idx={i} />)}</div>
             <p class="disclaimer">Também temos centenas de cursos profissionalizantes livres. Pergunte à Aurora pelo WhatsApp.</p>
+            <a class="ponte" href="/eja/"><span class="kick">Ainda não terminou a escola?</span><b>Comece pelo EJA e conclua o ensino médio no seu ritmo →</b></a>
           </>
         ) : nivel.id === 'graduacao' ? (
           <>
@@ -131,34 +145,35 @@ const faqLd = {
 
   {nivel.id === 'pos-graduacao' && (
     <script>
+      import { busca, indexa } from '../lib/busca';
       const q = document.getElementById('pos-q') as HTMLInputElement;
-      const cards = Array.from(document.querySelectorAll<HTMLElement>('#pos-list .co'));
+      const grade = document.getElementById('pos-list')!;
+      const cards = Array.from(grade.querySelectorAll<HTMLElement>('.co'));
+      const itens = cards.map((el) => ({ item: el, idx: indexa(el.dataset.nome || '', el.dataset.extra || '') }));
       const aBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-area]'));
       const mBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-meses]'));
       const count = document.getElementById('pos-count')!;
       const empty = document.getElementById('pos-empty')!;
-      const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
       const params = new URLSearchParams(location.search);
       let area = params.get('area') ?? '';
       let meses = params.get('meses') ?? '';
       q.value = params.get('q') ?? '';
       function apply() {
-        const terms = norm(q.value.trim()).split(/\s+/).filter(Boolean);
-        let n = 0;
-        for (const c of cards) {
-          const nome = norm(c.dataset.nome || '');
-          const ok = (!area || c.dataset.area === area) && (!meses || c.dataset.meses === meses) && terms.every((t) => nome.includes(t));
-          c.hidden = !ok;
-          if (ok) n++;
-        }
-        count.textContent = n === 1 ? '1 curso' : `${n} cursos`;
+        const r = busca(q.value, itens.filter(({ item: c }) => (!area || c.dataset.area === area) && (!meses || c.dataset.meses === meses)));
+        const ok = new Set(r.lista.map((x) => x.item));
+        for (const c of cards) c.hidden = !ok.has(c);
+        if (!r.vazia) r.lista.forEach((x) => grade.appendChild(x.item));
+        else cards.forEach((c) => grade.appendChild(c));
+        const n = r.lista.length;
+        count.textContent = r.aproximado && n ? `Não achamos "${q.value.trim()}" exatamente. Veja os cursos mais parecidos:` : n === 1 ? '1 curso' : `${n} cursos`;
         empty.hidden = n > 0;
         aBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.area || '') === area)));
         mBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.meses || '') === meses)));
       }
       aBtns.forEach((b) => b.addEventListener('click', () => { area = b.dataset.area || ''; apply(); }));
       mBtns.forEach((b) => b.addEventListener('click', () => { meses = b.dataset.meses || ''; apply(); }));
-      q.addEventListener('input', apply);
+      let t: number | undefined;
+      q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(apply, 120); });
       apply();
     </script>
   )}
