@@ -31,6 +31,9 @@ const certificado = curso.parceira === 'cefe' || curso.nivel === 'pos-graduacao'
   <div class="body">
     <h3>{curso.nomeCurto ?? curso.nome}</h3>
     <div class="meta"><span>{curso.duracao}</span><span>{curso.modalidade}</span>{curso.cargaHoraria && <span>{curso.cargaHoraria}</span>}</div>
+    {curso.precoGrad && (
+      <div class="price grad"><small>2 primeiras R$ {curso.precoGrad.primeiras} · depois</small> <b>R$ {curso.precoGrad.mensalidade}</b></div>
+    )}
     {curso.preco && (
       <div class="price"><small>{curso.preco.parcelas}x de</small> <b>R$ {curso.preco.boleto}</b></div>
     )}

@@ -6,6 +6,7 @@
 import type { Area } from './areas';
 import { graduacao } from './graduacao';
 import { pos } from './pos';
+import { precosGrad, vigenciaGradTexto, primeirasGrad, menorMensalidadeGrad, type PrecoGrad } from './graduacao-precos';
 
 const reais = (v: string) => Number(v.replace(/\./g, '').replace(',', '.'));
 const menorParcelaPos = pos.reduce((m, p) => (p.preco && reais(p.preco.boleto) < reais(m) ? p.preco.boleto : m), pos[0]?.preco?.boleto ?? '0');
@@ -53,6 +54,8 @@ export interface Curso {
   /** Objetivo geral (pós), mostrado antes da lista "O que você vai aprender". */
   objetivo?: string;
   disciplinas?: string[];
+  /** Preço da graduação no mês: 1ª e 2ª parcelas fixas + demais (oferta do site UNIFAEL). */
+  precoGrad?: PrecoGrad;
   /** Mensalidade do mês (só pós). */
   preco?: { parcelas: number; boleto: string; cartao: string; vigencia: string };
   meses?: number;
@@ -153,13 +156,14 @@ export const niveis: Nivel[] = [
     pontos: [
       '39 cursos: bacharelados, licenciaturas e tecnólogos',
       'Ingresso por vestibular online, nota do ENEM, transferência ou segunda graduação',
+      `Comece pagando R$ ${primeirasGrad} nas 2 primeiras parcelas`,
       'Estude no seu horário, com apoio do polo',
       'Diploma da UNIFAEL, centro universitário credenciado pelo MEC',
     ],
     faq: [
       { p: 'Como faço para entrar?', r: 'Pelo vestibular online, com a nota do ENEM dos últimos 5 anos, por transferência ou como portador de diploma.' },
       { p: 'Qual a diferença entre EAD e semipresencial?', r: 'No EAD você estuda online. No semipresencial, parte das atividades é presencial no polo.' },
-      { p: 'Quanto custa?', r: 'Os valores mudam por curso e por campanha. Fale com a Aurora no WhatsApp para ver as condições do momento.' },
+      { p: 'Quanto custa?', r: `As 2 primeiras parcelas são de R$ ${primeirasGrad}. Depois, a mensalidade depende do curso, a partir de R$ ${menorMensalidadeGrad} (valores de ${vigenciaGradTexto}, no boleto pago até o dia 8, já com o desconto de pontualidade). Cada página de curso mostra o valor.` },
     ],
   },
   {
@@ -350,7 +354,7 @@ const comArea = (c: CursoBase): Curso => ({ ...c, area: c.area ?? areaPorSlug[c.
 
 export const cursos: Curso[] = [
   ...outros.filter((c) => c.nivel === 'eja' || c.nivel === 'tecnicos').map(comArea),
-  ...graduacao,
+  ...graduacao.map((c) => ({ ...c, precoGrad: precosGrad.get(c.slug) })),
   ...pos,
   ...outros.filter((c) => c.nivel === 'mestrado').map(comArea),
 ];

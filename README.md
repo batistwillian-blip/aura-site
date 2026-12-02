@@ -44,7 +44,7 @@ Os cliques no WhatsApp enviam o evento `whatsapp_click` para o dataLayer e `Cont
 
 Cada curso gera uma página em `/cursos/<slug>/`. As páginas por nível são `/eja-e-tecnicos/`, `/graduacao/`, `/pos-graduacao/` e `/mestrado/`.
 
-**Regra:** o site nunca linka para páginas de inscrição ou matrícula das parceiras. Todo contato vai direto para o WhatsApp. Só a pós mostra valores; os demais níveis ficam com a Aurora.
+**Regra:** o site nunca linka para páginas de inscrição ou matrícula das parceiras. Todo contato vai direto para o WhatsApp. Graduação e pós mostram valores (oferta do site, boleto até o dia 8). EJA, técnicos e mestrado ficam com a Aurora.
 
 ### Atualizar os valores da pós (todo mês)
 
@@ -71,3 +71,9 @@ Fica em `public/teste-vocacional/index.html`, uma página única servida como es
 - No site: `/teste-vocacional/`. A home e o rodapé apontam para lá, com UTM.
 - **Não confundir** com `vocacional.aurasc.com.br`: aquela é a LP da UNIFAEL, feita só para o tráfego pago da UNIFAEL, servida pelo app "vocacional" no Easypanel. Ela não faz parte deste repositório e não deve ser mexida.
 - O lead e o Pixel só disparam em `*.aurasc.com.br`. Em localhost aparece a faixa de pré-visualização.
+
+### Atualizar os valores da graduação (todo mês)
+
+1. Baixe o `1. SIMULADOR DE PREÇOS - GRADUAÇÃO_<MÊS>_<ANO>.xlsx`.
+2. Rode `node scripts/atualizar-graduacao.mjs "<caminho do xlsx>"`. O script lê as abas EAD e Semipresencial (bloco UNIFAEL) e grava `src/data/graduacao-precos.csv` só com a oferta do site: 1ª e 2ª parcelas fixas e as demais parcelas. Os cupons de desconto ficam de fora.
+3. Faça commit, push e o deploy no Easypanel.

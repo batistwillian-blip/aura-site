@@ -16,5 +16,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^5.1.0"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0"
   }
 }

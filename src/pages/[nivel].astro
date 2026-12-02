@@ -6,6 +6,7 @@ import { whatsappLink } from '../data/site';
 import { niveis, cursosDoNivel, parceiras, avisoMestrado, type Nivel } from '../data/cursos';
 import { areas, type Area } from '../data/areas';
 import { vigenciaPosTexto } from '../data/pos';
+import { vigenciaGradTexto, primeirasGrad } from '../data/graduacao-precos';
 
 export function getStaticPaths() {
   return niveis.map((n) => ({ params: { nivel: n.id }, props: { nivel: n } }));
@@ -100,6 +101,7 @@ const faqLd = {
                 <div class="courses">{gr.lista.map((c, i) => <CourseCard curso={c} idx={i} />)}</div>
               </>
             ))}
+            <p class="disclaimer">Valores de {vigenciaGradTexto} para matrícula pelo polo AURA em Balneário Camboriú: 1ª e 2ª parcelas de R$ {primeirasGrad} e as demais no valor de cada curso, no boleto pago até o dia 8 (já com 10% de desconto de pontualidade). Condições sujeitas a alteração; confirme com a Aurora.</p>
           </>
         ) : nivel.id === 'pos-graduacao' ? (
           <>
