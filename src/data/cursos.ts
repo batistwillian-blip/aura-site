@@ -154,7 +154,7 @@ export const niveis: Nivel[] = [
       'Graduação EAD e semipresencial da UNIFAEL, com atendimento, matrícula e acompanhamento no nosso polo em BC.',
     parceira: 'unifael',
     pontos: [
-      '39 cursos: bacharelados, licenciaturas e tecnólogos',
+      `${graduacao.length} cursos: bacharelados, licenciaturas e tecnólogos`,
       'Ingresso por vestibular online, nota do ENEM, transferência ou segunda graduação',
       `Comece pagando R$ ${primeirasGrad} nas 2 primeiras parcelas`,
       'Estude no seu horário, com apoio do polo',

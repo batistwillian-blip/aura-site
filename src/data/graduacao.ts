@@ -1,4 +1,6 @@
-// Graduações UNIFAEL oferecidas pelo polo AURA em Balneário Camboriú (39 cursos).
+// Graduações UNIFAEL vendidas pelo polo AURA em Balneário Camboriú.
+// O polo NÃO vende: Engenharia de Produção, Civil, Elétrica e Mecânica, Terapia Ocupacional e Gestão Hospitalar
+// (decisão do usuário em 12/2026). Não adicionar sem confirmar.
 // Dados de duração, grau e modalidade conferidos nas páginas oficiais em 11/2026.
 // Os textos são resumos próprios da AURA. Valores NÃO ficam no site: mudam com o tempo
 // e são passados pela Aurora no WhatsApp. Nunca colocar aqui links de matrícula da parceira.
@@ -60,14 +62,6 @@ export const graduacao: Curso[] = [
     'Entenda a relação entre alimentação e saúde e aprenda a avaliar, planejar e orientar a dieta das pessoas.',
     'Para quem se interessa por alimentação, saúde e qualidade de vida.',
     ['Atendimento clínico e consultório', 'Saúde coletiva e programas comunitários', 'Escolas e empresas', 'Serviços de alimentação']),
-  g('terapia-ocupacional', 'Terapia Ocupacional', 'Bacharelado', 'Semipresencial', '4 anos', 'saude',
-    'Forme-se para promover autonomia e participação das pessoas nas atividades do dia a dia.',
-    'Para quem quer trabalhar com reabilitação, inclusão e saúde mental.',
-    ['Saúde mental', 'Reabilitação física e funcional', 'Pessoas com deficiência', 'Desenvolvimento infantil e escolar', 'Atendimento a idosos']),
-  g('engenharia-de-producao', 'Engenharia de Produção', 'Bacharelado', 'Semipresencial', '5 anos', 'logistica',
-    'Aprenda a planejar, otimizar e gerenciar processos produtivos e resultados das empresas.',
-    'Para quem tem raciocínio analítico e gosta de processos, números e melhoria contínua.',
-    ['Planejamento e controle da produção', 'Logística e cadeia de suprimentos', 'Qualidade e produtividade', 'Gestão de projetos e custos']),
 
   // ---------- Licenciaturas ----------
   g('pedagogia', 'Pedagogia', 'Licenciatura', 'Semipresencial', '4 anos', 'educacao',
@@ -178,8 +172,4 @@ export const graduacao: Curso[] = [
     'Graduação para atuar com tratamentos estéticos, cuidados com a pele e bem-estar, com práticas presenciais.',
     'Para quem ama beleza e cuidado e quer se profissionalizar com diploma superior.',
     ['Clínicas de estética', 'Procedimentos faciais e corporais', 'Salões e spas', 'Consultoria em dermocosméticos', 'Negócio próprio']),
-  g('gestao-hospitalar', 'Gestão Hospitalar', 'Tecnólogo', 'Semipresencial', '3 anos', 'saude',
-    'Aprenda a organizar e gerenciar hospitais, clínicas e serviços de saúde.',
-    'Para quem quer unir gestão e saúde, inclusive profissionais que já atuam na área.',
-    ['Hospitais e clínicas', 'Gestão de unidades de saúde', 'Qualidade e protocolos', 'Gestão de pessoas e materiais em saúde']),
 ];

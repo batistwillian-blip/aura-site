@@ -44,11 +44,23 @@ async function findFile(urlPath) {
   return null;
 }
 
+// Cursos que saíram do site: o endereço antigo leva para a lista de graduações.
+const REDIRECIONA = {
+  '/cursos/engenharia-de-producao/': '/graduacao/',
+  '/cursos/terapia-ocupacional/': '/graduacao/',
+  '/cursos/gestao-hospitalar/': '/graduacao/',
+};
+
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, { Allow: 'GET, HEAD' }).end();
+      return;
+    }
+    const destino = REDIRECIONA[url.pathname] || REDIRECIONA[url.pathname + '/'];
+    if (destino) {
+      res.writeHead(301, { Location: destino }).end();
       return;
     }
     if (url.pathname === '/healthz') {

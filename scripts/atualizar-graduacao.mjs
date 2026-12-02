@@ -48,10 +48,14 @@ for (const ws of wb.worksheets) {
 }
 if (!vigencia) throw new Error('Não achei o mês/ano no topo da planilha (ex.: "▶ DEZEMBRO 2026").');
 
+// Cursos que o polo NÃO vende: nunca entram no site, mesmo que estejam na planilha.
+const NAO_VENDE = /engenharia|terapia ocupacional|gestao hospitalar/;
+
 // Casa com as graduações do site (pelo nome); Educação Física do site é o Bacharelado.
 const saida = ['slug;modalidade;parcelas;primeiras;mensalidade;vigencia'];
 const faltam = [];
 for (const g of graduacaoSlugs) {
+  if (NAO_VENDE.test(chave(g.nome).replace(/-/g, ' '))) { console.log('Ignorado (o polo não vende):', g.nome); continue; }
   const k = g.slug === 'educacao-fisica' ? 'educacao-fisica-bacharelado' : chave(g.nome);
   const l = linhas.find((x) => x.k === k && x.mod === g.modalidade) ?? linhas.find((x) => x.k === k);
   if (!l) { faltam.push(g.nome); continue; }

@@ -39,7 +39,7 @@ Os cliques no WhatsApp enviam o evento `whatsapp_click` para o dataLayer e `Cont
 ## Editar cursos
 
 - EJA, técnicos e mestrados: `src/data/cursos.ts`
-- Graduações UNIFAEL (39): `src/data/graduacao.ts`
+- Graduações UNIFAEL (36): `src/data/graduacao.ts`. O polo não vende as Engenharias (Produção, Civil, Elétrica, Mecânica), Terapia Ocupacional nem Gestão Hospitalar.
 - Pós-graduações UNIFAEL (263): `src/data/pos.ts`, com os valores em `src/data/pos-unifael.csv` e o conteúdo (sobre, objetivos, disciplinas e público) em `src/data/pos-conteudo.json`
 
 Cada curso gera uma página em `/cursos/<slug>/`. As páginas por nível são `/eja-e-tecnicos/`, `/graduacao/`, `/pos-graduacao/` e `/mestrado/`.
