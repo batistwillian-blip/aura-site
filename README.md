@@ -52,7 +52,7 @@ Cada curso gera uma página em `/cursos/<slug>/`. As páginas por nível são `/
 2. Rode `node scripts/atualizar-pos.mjs "<caminho do csv>"`. O script grava só as colunas que o site mostra: o valor cheio e o % de desconto não vão para o repositório, que é público.
 3. Faça commit, push e o deploy no Easypanel.
 
-O site mostra a mensalidade no boleto com pagamento até o dia 8, a mensalidade no cartão (na página do curso) e o mês de vigência. Um curso novo no CSV ganha página automaticamente, com um texto padrão da área enquanto não houver conteúdo dele em `pos-conteudo.json`.
+O site mostra a mensalidade no boleto/Pix com pagamento até o dia 8, o cartão (sempre **12x**, calculado pelo script: total do boleto ÷ 0,9 ÷ 12) e o mês de vigência. Não publicar a pós AO VIVO nem os descontos extras (SGP), que são da Thalia no fechamento. Um curso novo no CSV ganha página automaticamente, com um texto padrão da área enquanto não houver conteúdo dele em `pos-conteudo.json`.
 
 ## Fotos
 
