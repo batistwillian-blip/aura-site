@@ -441,3 +441,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   /* rodapé: espaço para o botão flutuante do WhatsApp não cobrir o texto */
   .legal .container { padding-bottom: 96px; }
 }
+
+/* selo de avaliação do Google */
+.google-nota { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; padding: 7px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #fff; font-size: 14px; font-weight: 600; transition: border-color .15s; }
+.google-nota:hover { border-color: rgba(255,255,255,.4); }
+.google-nota .estrelas { color: #FBBC04; letter-spacing: 1px; font-size: 14px; }
+.google-nota b { font-weight: 800; }
+.google-nota .qtd { color: #CFC8E8; font-weight: 500; }
+.hero .voc-mini + .google-nota { margin-left: 0; }
+@media (max-width: 640px) { .google-nota { margin-top: 16px; font-size: 13.5px; } }
+.polo .estrela-row { color: #FBBC04; font-size: 20px; line-height: 1; width: 20px; text-align: center; flex: none; }

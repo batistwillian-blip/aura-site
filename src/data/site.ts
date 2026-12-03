@@ -10,7 +10,7 @@ export const site = {
   telefoneExibicao: '(47) 3514-8552',
   endereco: {
     linha1: 'R. Tailândia, 72, sala 18 · Nações',
-    linha2: 'Balneário Camboriú · SC · CEP 88338-150',
+    linha2: 'Balneário Camboriú · SC · CEP 88338‑150',
     cep: '88338-150',
     // Perfil "UNIFAEL Balneário Camboriú" no Google (o mesmo do link de compartilhamento do polo).
     lat: -26.9752522,
@@ -19,6 +19,8 @@ export const site = {
   },
   razaoSocial: 'AURA Consultoria e Educação Ltda.',
   fundacao: 2019,
+  /** Avaliação do perfil "UNIFAEL Balneário Camboriú" no Google (conferida em 02/12/2026). Atualize quando mudar. */
+  google: { nota: '4,8', avaliacoes: 26 },
   /** Teste vocacional (página própria, termina no WhatsApp da Aurora). */
   vocacionalUrl: '/teste-vocacional/',
   gtmId: (import.meta.env.PUBLIC_GTM_ID ?? '').trim(),

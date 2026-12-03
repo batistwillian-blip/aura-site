@@ -51,6 +51,10 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
         </form>
         <a class="voc-mini" href={vocacionalLink('home_busca')} data-voc="home_busca"><span>Não sabe o que escolher?</span> Faça o teste vocacional grátis →</a>
 
+        <a class="google-nota" href={site.endereco.mapsUrl} target="_blank" rel="noopener">
+          <span class="estrelas" aria-hidden="true">★★★★★</span>
+          <b>{site.google.nota}</b> no Google <span class="qtd">· {site.google.avaliacoes} avaliações</span>
+        </a>
         <ul class="trust">
           <li><Fragment set:html={check} />Diploma emitido pela instituição parceira</li>
           <li><Fragment set:html={check} />Polo físico em Balneário Camboriú</li>
@@ -168,6 +172,7 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
           <h2 class="h2">Nosso polo em Balneário Camboriú</h2>
           <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{site.endereco.linha1}<br />{site.endereco.linha2}</span></div>
           <div class="row"><WaIcon size={20} /><span>WhatsApp {site.telefoneExibicao}</span></div>
+          <div class="row"><span class="estrela-row" aria-hidden="true">★</span><span><b>{site.google.nota}</b> no Google, com {site.google.avaliacoes} avaliações</span></div>
           <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Atendemos alunos de BC, Camboriú, Itajaí e região</span></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
             <a class="btn-pri" href={whatsappLink('Olá! Quero agendar uma visita ao polo da AURA em Balneário Camboriú.')} target="_blank" rel="noopener" data-wa="visita">Agendar uma visita</a>
