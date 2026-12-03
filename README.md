@@ -87,4 +87,4 @@ Fica em `public/teste-vocacional/index.html`, uma página única servida como es
 ## Fotos por curso
 
 Cada card usa `src/assets/cursos/<slug>.jpg` quando existe. Sem ela, usa a foto da área (`src/assets/areas/<area>.jpg`).
-As fotos da graduação foram recortadas dos posts oficiais da UNIFAEL (pasta "Top Cursos" do Drive do polo), só na área da pessoa, sem textos, preços nem logo. O recorte é feito por `scripts/fotos-recorta.mjs`, com os ajustes de cada post em `scripts/fotos-ajustes-graduacao.json`.
+As fotos são **cenas da profissão** (não retratos), do Openverse, só com licença CC0 ou domínio público. Para buscar opções use `node scripts/fotos-banco.mjs <grupo> --opcoes=4 --so=<slug> --saida=<pasta>`, com as buscas definidas em `scripts/fotos-temas.mjs`. Detalhes em `src/assets/cursos/CREDITOS.md`.
