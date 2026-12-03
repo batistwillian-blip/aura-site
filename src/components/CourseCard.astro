@@ -9,8 +9,12 @@ interface Props { curso: Curso; idx?: number }
 const { curso } = Astro.props;
 
 // Fotos opcionais por área: src/assets/areas/<area>.(jpg|jpeg|png|webp)
+// Foto do próprio curso (src/assets/cursos/<slug>.jpg); sem ela, a foto da área (src/assets/areas/<area>.jpg).
+const nomeArq = (p: string) => p.split('/').pop()!.replace(/\.[^.]+$/, '');
+const fotosCurso = import.meta.glob<{ default: ImageMetadata }>('../assets/cursos/*.{jpg,jpeg,png,webp}', { eager: true });
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/areas/*.{jpg,jpeg,png,webp}', { eager: true });
-const foto = Object.entries(fotos).find(([p]) => p.split('/').pop()!.split('.')[0] === curso.area)?.[1].default;
+const foto = (Object.entries(fotosCurso).find(([p]) => nomeArq(p) === curso.slug)
+  ?? Object.entries(fotos).find(([p]) => nomeArq(p) === curso.area))?.[1].default;
 const [c1, c2] = areas[curso.area].grad;
 
 const nivelLabel: Record<string, string> = {

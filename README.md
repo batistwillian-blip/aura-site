@@ -83,3 +83,8 @@ Fica em `public/teste-vocacional/index.html`, uma página única servida como es
 - **Prévia de compartilhamento e ícones:** `public/og.png` (1200x630), `public/apple-touch-icon.png`, `public/icon-192.png` e `public/icon-512.png` saem de `scripts/imagens/*.html`. Para refazer, rode `node scripts/imagens/gerar.mjs`, que usa o Chrome instalado.
 - **Fontes:** Plus Jakarta Sans e JetBrains Mono são servidas pelo próprio site (pacotes `@fontsource`), sem Google Fonts.
 - **Compressão:** o `server.mjs` envia HTML, CSS, JS, JSON e SVG em Brotli ou gzip.
+
+## Fotos por curso
+
+Cada card usa `src/assets/cursos/<slug>.jpg` quando existe. Sem ela, usa a foto da área (`src/assets/areas/<area>.jpg`).
+As fotos da graduação foram recortadas dos posts oficiais da UNIFAEL (pasta "Top Cursos" do Drive do polo), só na área da pessoa, sem textos, preços nem logo. O recorte é feito por `scripts/fotos-recorta.mjs`, com os ajustes de cada post em `scripts/fotos-ajustes-graduacao.json`.
