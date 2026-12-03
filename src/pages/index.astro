@@ -123,7 +123,7 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   <section class="blk">
     <div class="container">
       <div class="blk-h"><span class="kick">Mais procurados em BC</span><h2>Cursos que combinam com a nossa região</h2><p>Mercado imobiliário, turismo e negócios: as profissões que mais crescem no litoral catarinense.</p></div>
-      <div class="courses">
+      <div class="courses carrossel">
         {destaques.map((c, i) => <CourseCard curso={c} idx={i} />)}
       </div>
       <div style="margin-top:24px"><a class="btn-ghost" href="/cursos/">Ver todos os cursos</a></div>
@@ -133,7 +133,7 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   <section class="blk alt">
     <div class="container">
       <div class="blk-h"><span class="kick">Instituições parceiras</span><h2>Quem emite o seu diploma</h2><p>A AURA escolhe e representa instituições sérias. Você estuda com elas, com o nosso apoio aqui do lado.</p></div>
-      <div class="partners">
+      <div class="partners carrossel">
         {Object.values(parceiras).map((p) => (
           <div class="pa"><span class="what">{p.papel}</span><div class="nm">{p.nome}</div><p>{p.descricao}</p></div>
         ))}
@@ -174,7 +174,7 @@ const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
             <a class="btn-ghost" href={site.endereco.mapsUrl} target="_blank" rel="noopener">Abrir no Google Maps</a>
           </div>
         </div>
-        <a class="map" href={site.endereco.mapsUrl} target="_blank" rel="noopener" aria-label="Ver o polo no Google Maps">
+        <a class="map" href={site.endereco.mapsUrl} target="_blank" rel="noopener"><span class="sr-only">Ver o polo no Google Maps:</span>
           <div class="road" style="left:0;right:0;top:44%;height:14px"></div>
           <div class="road" style="top:0;bottom:0;left:38%;width:12px"></div>
           <div class="road" style="top:0;bottom:0;left:72%;width:9px"></div>

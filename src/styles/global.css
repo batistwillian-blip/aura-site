@@ -11,7 +11,7 @@
   --aura-cinza:     #5E5A70;  /* texto de apoio */
   --aura-whatsapp:  #25D366;  /* só botão de WhatsApp */
   --aura-raio:      18px;     /* cantos de cards e botões */
-  --aura-fonte:     "Plus Jakarta Sans", system-ui, sans-serif;
+  --aura-fonte:     "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
   --aura-mono:      "JetBrains Mono", ui-monospace, monospace;
 
   /* apelidos usados nos componentes, derivados dos tokens acima */
@@ -190,7 +190,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .co .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .co h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
 .co .meta { display: flex; gap: 6px 12px; flex-wrap: wrap; font-size: 13px; color: var(--txt2); }
-.co .by { font-size: 12.5px; color: #7a7790; border-top: 1px dashed var(--line); padding-top: 10px; margin-top: auto; }
+.co .by { font-size: 12.5px; color: var(--txt2); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: auto; }
 .co .by b { color: var(--txt); }
 
 /* parceiras */
@@ -380,3 +380,64 @@ ul { margin: 0; padding: 0; list-style: none; }
 .invest .ini:first-child { margin-top: 0; }
 .co .price b { white-space: nowrap; }
 .co .price.grad small { display: block; font-size: 12px; }
+
+/* ===== Refinamentos para celular (dez/2026): home mais curta e mais leve ===== */
+@media (max-width: 640px) {
+  /* topo: o celular com a conversa fica para o bloco da Aurora, mais abaixo */
+  .hero .phone { display: none; }
+  .hero .container { padding-block: 28px 36px; gap: 0; }
+  .hero h1 { font-size: 34px; }
+  .hero .sub { font-size: 16.5px; margin-top: 14px; }
+  .search { margin-top: 22px; }
+  .trust { gap: 8px 16px; margin-top: 16px; font-size: 13.5px; }
+
+  /* abas da busca: todas visíveis, sem corte */
+  .search .tabs { justify-content: space-between; padding-inline: 4px; }
+  .search .tabs label { padding: 12px 5px; font-size: 12.5px; }
+
+  /* faixa da marca: logo menor, números em linha */
+  .brand-band .container { padding-block: 28px; gap: 20px; }
+  .bb-logo { display: none; }
+  .bb-id p { font-size: 15px; }
+  .bb-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .bb-stats li { padding: 12px; }
+  .bb-stats b { font-size: 24px; }
+
+  /* blocos com menos respiro */
+  .blk { padding-block: 44px; }
+  .blk-h { margin-bottom: 20px; }
+
+  /* "Onde você está hoje?": cartões compactos em 2 colunas */
+  .moments { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mo { padding: 16px 14px; gap: 6px; }
+  .mo .ic { width: 38px; height: 38px; border-radius: 11px; }
+  .mo h3 { font-size: 15.5px; }
+  .mo p { font-size: 13px; }
+  .mo ul { display: none; }
+  .mo .go { font-size: 13.5px; }
+
+  /* passos em 2 colunas */
+  .steps { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+  .st h3 { font-size: 15.5px; }
+  .st p { font-size: 13.5px; }
+
+  /* teste vocacional: só a chamada */
+  .voc-passos { display: none; }
+  .voc { gap: 0; }
+
+  /* cursos em destaque e parceiras: carrossel arrastável */
+  .carrossel { display: grid; grid-auto-flow: column; grid-auto-columns: 80%; grid-template-columns: none; overflow-x: auto; gap: 12px;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin-inline: -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+  .carrossel::-webkit-scrollbar { display: none; }
+  .carrossel > * { scroll-snap-align: start; }
+
+  /* bloco da Aurora e polo mais enxutos */
+  .aurora { padding: 28px 20px; gap: 22px; }
+  .aurora p { font-size: 15.5px; }
+  .aurora .pts { gap: 8px; }
+  .aurora .pts div { padding: 12px 14px; }
+  .map { min-height: 180px; }
+
+  /* rodapé: espaço para o botão flutuante do WhatsApp não cobrir o texto */
+  .legal .container { padding-bottom: 96px; }
+}

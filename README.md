@@ -77,3 +77,9 @@ Fica em `public/teste-vocacional/index.html`, uma página única servida como es
 1. Baixe o `1. SIMULADOR DE PREÇOS - GRADUAÇÃO_<MÊS>_<ANO>.xlsx`.
 2. Rode `node scripts/atualizar-graduacao.mjs "<caminho do xlsx>"`. O script lê as abas EAD e Semipresencial (bloco UNIFAEL) e grava `src/data/graduacao-precos.csv` só com a oferta do site: 1ª e 2ª parcelas fixas e as demais parcelas. Os cupons de desconto ficam de fora.
 3. Faça commit, push e o deploy no Easypanel.
+
+## Imagens de marca e desempenho
+
+- **Prévia de compartilhamento e ícones:** `public/og.png` (1200x630), `public/apple-touch-icon.png`, `public/icon-192.png` e `public/icon-512.png` saem de `scripts/imagens/*.html`. Para refazer, rode `node scripts/imagens/gerar.mjs`, que usa o Chrome instalado.
+- **Fontes:** Plus Jakarta Sans e JetBrains Mono são servidas pelo próprio site (pacotes `@fontsource`), sem Google Fonts.
+- **Compressão:** o `server.mjs` envia HTML, CSS, JS, JSON e SVG em Brotli ou gzip.

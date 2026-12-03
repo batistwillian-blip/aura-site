@@ -1,4 +1,10 @@
 ---
+// Fontes servidas pelo próprio site (sem Google Fonts): o texto aparece mais rápido.
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import WaIcon from '../components/WaIcon.astro';
@@ -54,9 +60,14 @@ const orgLd = {
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <meta property="og:image" content={new URL('/og.png', site.url).href} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AURA Hub Educacional: educação para cada fase da sua vida, em um só lugar." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
   <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
@@ -84,7 +95,7 @@ const orgLd = {
 
   <header class="nav">
     <div class="container">
-      <a class="nav-logo" href="/" aria-label="AURA Hub Educacional, página inicial"><Logo width={172} /></a>
+      <a class="nav-logo" href="/" title="Página inicial"><Logo width={172} /></a>
       <nav aria-label="Principal">
         <ul class="menu" id="menu">
           {niveis.map((n) => (
